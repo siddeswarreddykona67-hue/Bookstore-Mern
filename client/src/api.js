@@ -1,6 +1,7 @@
 import axios from 'axios';
 
-const api = axios.create({ baseURL: '/api' });
+const baseURL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || '/api';
+const api = axios.create({ baseURL });
 
 // Attach token for the currently active role (user/seller/admin)
 api.interceptors.request.use((config) => {

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: bookstore-mern
+    env: node
+    rootDir: server
+    buildCommand: |
+      cd ../client && npm install && npm run build
+      cd ../server && npm install
+    startCommand: cd server && npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        fromDatabase:
+          name: bookstore-mongodb
+          property: connectionString
+
+databases:
+  - name: bookstore-mongodb
+    databaseName: bookstore
+    plan: free

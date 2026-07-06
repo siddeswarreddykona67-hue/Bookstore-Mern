@@ -11,6 +11,7 @@ const sellerRoutes = require('./routes/sellerRoutes');
 const userRoutes = require('./routes/userRoutes');
 
 const app = express();
+const clientBuildPath = path.join(__dirname, '..', 'client', 'dist');
 
 // Connect to MongoDB
 connectDB();
@@ -24,7 +25,16 @@ app.use(express.urlencoded({ extended: true }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Test Route
+app.get('/health', (req, res) => {
+    res.json({ status: 'ok' });
+});
+
 app.get('/', (req, res) => {
+    if (process.env.NODE_ENV === 'production') {
+        res.sendFile(path.join(clientBuildPath, 'index.html'));
+        return;
+    }
+
     res.json({ message: 'BookStore API is running' });
 });
 
@@ -32,6 +42,14 @@ app.get('/', (req, res) => {
 app.use('/api/admin', adminRoutes);
 app.use('/api/seller', sellerRoutes);
 app.use('/api/user', userRoutes);
+
+if (process.env.NODE_ENV === 'production') {
+    app.use(express.static(clientBuildPath));
+
+    app.get(/^(?!\/api\/|\/uploads\/|\/health).*/, (req, res) => {
+        res.sendFile(path.join(clientBuildPath, 'index.html'));
+    });
+}
 
 // 404 Route
 app.use((req, res) => {
@@ -43,7 +61,7 @@ app.use((req, res) => {
 
 // Error Handler
 app.use((err, req, res, next) => {
-    console.error("Global Error:", err);
+    console.error('Global Error:', err);
 
     res.status(500).json({
         success: false,
@@ -56,3 +74,5 @@ const PORT = process.env.PORT || 8000;
 app.listen(PORT, () => {
     console.log(`🚀 Server running on http://localhost:${PORT}`);
 });
+
+module.exports = app;
