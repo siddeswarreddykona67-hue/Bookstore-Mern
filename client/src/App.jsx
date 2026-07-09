@@ -35,27 +35,27 @@ export default function App() {
       {/* User routes */}
       <Route path="/user/signup" element={<USignup />} />
       <Route path="/user/login" element={<ULogin />} />
-      <Route path="/user/home" element={<ProtectedRoute role="user"><Uhome /></ProtectedRoute>} />
-      <Route path="/user/products" element={<ProtectedRoute role="user"><Products /></ProtectedRoute>} />
-      <Route path="/user/wishlist" element={<ProtectedRoute role="user"><Wishlist /></ProtectedRoute>} />
-      <Route path="/user/book/:bookId" element={<ProtectedRoute role="user"><BookDetail /></ProtectedRoute>} />
-      <Route path="/user/myorders" element={<ProtectedRoute role="user"><MyOrders /></ProtectedRoute>} />
+      <Route path="/user/home" element={<Uhome />} />
+      <Route path="/user/products" element={ <Products /> } />
+      <Route path="/user/wishlist" element={ <Wishlist /> } />
+      <Route path="/user/book/:bookId" element={ <BookDetail /> } />
+      <Route path="/user/myorders" element={ <MyOrders /> } />
 
       {/* Seller routes */}
       <Route path="/seller/signup" element={<Ssignup />} />
       <Route path="/seller/login" element={<Slogin />} />
-      <Route path="/seller/home" element={<ProtectedRoute role="seller"><Shome /></ProtectedRoute>} />
-      <Route path="/seller/myproducts" element={<ProtectedRoute role="seller"><MyProducts /></ProtectedRoute>} />
-      <Route path="/seller/addbook" element={<ProtectedRoute role="seller"><Addbook /></ProtectedRoute>} />
-      <Route path="/seller/orders" element={<ProtectedRoute role="seller"><Orders /></ProtectedRoute>} />
+      <Route path="/seller/home" element={ <Shome /> } />
+      <Route path="/seller/myproducts" element={ <MyProducts /> } />
+      <Route path="/seller/addbook" element={ <Addbook /> } />
+      <Route path="/seller/orders" element={ <Orders /> } />
 
       {/* Admin routes */}
       <Route path="/admin/signup" element={<Asignup />} />
       <Route path="/admin/login" element={<Alogin />} />
-      <Route path="/admin/home" element={<ProtectedRoute role="admin"><Ahome /></ProtectedRoute>} />
-      <Route path="/admin/users" element={<ProtectedRoute role="admin"><Users /></ProtectedRoute>} />
-      <Route path="/admin/sellers" element={<ProtectedRoute role="admin"><SellerList /></ProtectedRoute>} />
-      <Route path="/admin/items" element={<ProtectedRoute role="admin"><Items /></ProtectedRoute>} />
+      <Route path="/admin/home" element={ <Ahome /> } />
+      <Route path="/admin/users" element={ <Users /> } />
+      <Route path="/admin/sellers" element={ <SellerList /> } />
+      <Route path="/admin/items" element={ <Items /> } />
 
       <Route path="*" element={<Home />} />
     </Routes>

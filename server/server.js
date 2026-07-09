@@ -3,6 +3,7 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
+const fs = require('fs');
 
 const connectDB = require('./config/connect');
 
@@ -12,6 +13,8 @@ const userRoutes = require('./routes/userRoutes');
 
 const app = express();
 const clientBuildPath = path.join(__dirname, '..', 'client', 'dist');
+const hasClientBuild = fs.existsSync(path.join(clientBuildPath, 'index.html'));
+const isProduction = process.env.NODE_ENV === 'production';
 
 // Connect to MongoDB
 connectDB();
@@ -30,10 +33,11 @@ app.get('/health', (req, res) => {
 });
 
 app.get('/', (req, res) => {
-    if (process.env.NODE_ENV === 'production') {
+    if (isProduction && hasClientBuild) {
         res.sendFile(path.join(clientBuildPath, 'index.html'));
         return;
     }
+    console.log('Reached the production st')
 
     res.json({ message: 'BookStore API is running' });
 });
@@ -43,7 +47,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/seller', sellerRoutes);
 app.use('/api/user', userRoutes);
 
-if (process.env.NODE_ENV === 'production') {
+if (isProduction && hasClientBuild) {
     app.use(express.static(clientBuildPath));
 
     app.get(/^(?!\/api\/|\/uploads\/|\/health).*/, (req, res) => {
