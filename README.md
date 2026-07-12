@@ -5,7 +5,6 @@ and fulfill orders, and **Admins** manage the whole platform. Built with
 MongoDB, Express.js, React (Vite), and Node.js, following the MVC pattern.
 
 ## Project structure
-
 ```
 bookstore/
 ├── server/                # Express + MongoDB backend
