@@ -4,6 +4,9 @@ A full-stack online bookstore where **Users** browse and buy books, **Sellers** 
 and fulfill orders, and **Admins** manage the whole platform. Built with
 MongoDB, Express.js, React (Vite), and Node.js, following the MVC pattern.
 
+## Live Demo
+Check out the live application here: [BookStore MERN Platform](https://bookstore-mern-1-w9oi.onrender.com)
+
 ## Project structure
 ```
 bookstore/
